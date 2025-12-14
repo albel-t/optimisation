@@ -7,23 +7,8 @@ def f(x):
     return 0.87 * np.sin(1.4 * x) * np.exp(-0.89 * x) + 0.78 * x**2 - 2.06
 
 def dichotomy_method(f, a, b, epsilon=1e-3, delta=None, max_iter=100):
-    """
-    Метод дихотомии для поиска минимума функции на отрезке [a, b]
-    
-    Параметры:
-    f - функция
-    a, b - границы отрезка
-    epsilon - точность
-    delta - параметр метода (по умолчанию epsilon/2)
-    max_iter - максимальное количество итераций
-    
-    Возвращает:
-    x_min - найденная точка минимума
-    f_min - значение функции в точке минимума
-    history - история итераций
-    """
     if delta is None:
-        delta = epsilon / 3  # Параметр метода
+        delta = epsilon / 2  # Параметр метода
         
     history = []  # Для хранения истории итераций
     iteration = 0
@@ -110,22 +95,21 @@ def plot_function_and_iterations(f, a, b, history, x_min, f_min):
         ax.axvline(x=iter_data['a'], color=color, linestyle=':', alpha=0.7, linewidth=0.8)
         ax.axvline(x=iter_data['b'], color=color, linestyle=':', alpha=0.7, linewidth=0.8)
         
-        # Точки x1 и x2
+        # Точки x1 и x2 с подписями
         ax.plot(iter_data['x1'], iter_data['f(x1)'], 'o', color=color, 
                 markersize=7, markeredgecolor='k', markeredgewidth=0.5)
         ax.plot(iter_data['x2'], iter_data['f(x2)'], 's', color=color, 
                 markersize=7, markeredgecolor='k', markeredgewidth=0.5)
         
-        # Подписи для первых нескольких итераций
-        if i < 3:  # Только для первых 3 итераций
-            ax.text(iter_data['x1'], iter_data['f(x1)'] + 0.2, f'x₁({i+1})', 
-                   fontsize=9, ha='center', color=color)
-            ax.text(iter_data['x2'], iter_data['f(x2)'] - 0.3, f'x₂({i+1})', 
-                   fontsize=9, ha='center', color=color)
+        # Подписи к точкам - номер итерации
+        ax.text(iter_data['x1'], iter_data['f(x1)'] + 0.1, f'x₁({i+1})', 
+               fontsize=9, ha='center', color=color)
+        ax.text(iter_data['x2'], iter_data['f(x2)'] - 0.1, f'x₂({i+1})', 
+               fontsize=9, ha='center', color=color)
     
     # Отмечаем найденный минимум
     ax.plot(x_min, f_min, 'ko', markersize=10, 
-        label=f'Найденный минимум: x={x_min:.4f}, f(x)={f_min:.4f}')
+            label=f'Найденный минимум: x={x_min:.4f}, f(x)={f_min:.4f}')
     
     # Добавляем заливку для конечного интервала
     final_a = history[-1]['a']
@@ -154,14 +138,6 @@ def main():
     global epsilon
     epsilon = 1e-3
     
-    print("Поиск минимума функции методом дихотомии")
-    print("=" * 60)
-    print(f"Функция: f(x) = 0.87*sin(1.4*x)*exp(-0.89*x) + 0.78*x² - 2.06")
-    print(f"Интервал: [{a}, {b}]")
-    print(f"Точность: ε = {epsilon}")
-    print(f"Параметр δ = {epsilon/2:.6f}")
-    print("=" * 60)
-    
     # Поиск минимума методом дихотомии
     x_min, f_min, history = dichotomy_method(f, a, b, epsilon)
     
@@ -169,16 +145,10 @@ def main():
     print_iteration_table(history)
     
     # Вывод результатов
-    print("\n" + "=" * 60)
-    print("РЕЗУЛЬТАТЫ:")
     print(f"Найденная точка минимума: x* = {x_min:.6f}")
     print(f"Значение функции в минимуме: f(x*) = {f_min:.6f}")
     print(f"Количество итераций: {len(history)}")
     print(f"Длина конечного интервала: {history[-1]['interval_length']:.6f}")
-    print("=" * 60)
-    
-    # Анализ типа экстремума
-    print("\nАНАЛИЗ ТИПА ЭКСТРЕМУМА:")
     
     # Проверяем производные в окрестности найденной точки
     h = 1e-4
@@ -200,14 +170,8 @@ def main():
     
     # Построение графика
     plot_function_and_iterations(f, a, b, history, x_min, f_min)
-    
-    # Дополнительный анализ функции на отрезке
-    print("\nДОПОЛНИТЕЛЬНЫЙ АНАЛИЗ:")
-    print("Значения функции на границах интервала:")
-    print(f"f({a}) = {f(a):.6f}")
-    print(f"f({b}) = {f(b):.6f}")
-    
 
+    
 
 if __name__ == "__main__":
     main()
